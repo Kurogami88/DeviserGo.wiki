@@ -63,4 +63,5 @@ Run go test or go run {Project}
 4. Open the .env file and modify some keys (especially JWT_KEY and JWT_EXPIRY_MIN)
 
 5. Most files are completed for you except all the {version}{API Name} e.g. `v1AccessLog`  
-Modify the individual operation for the logic, calling `result.DoResponse(w)` will end and return the response to the HTTP call.
+Modify the individual operation file with the proper logic.  
+Calling `result.DoResponse(w)` will end and return the response to the HTTP call.
