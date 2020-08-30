@@ -17,7 +17,7 @@ A framework with flexibility in mind, yet contain the core features required for
 > ![Database Config](https://github.com/Kurogami88/DeviserGo/blob/master/img/ExcelDBTable.png?raw=true)
 
 - Each of the excel sheet apart from `config` represents a table in your database.  
-Modify them according to your requirements, but if you wish to utilize the incorporated `Login`/`ACL`/`Audit` features, do not remove the existing configurations given to you in `database.xlsx`.
+Modify them according to your requirements, but if you wish to utilize the incorporated `Login`/`Token`/`ACL`/`Audit` features, do not remove the existing configurations given to you in `database.xlsx`.
 
 - Setting your length and default
 ```
