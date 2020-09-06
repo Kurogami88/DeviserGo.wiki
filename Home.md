@@ -87,3 +87,12 @@ Check if server is operational
 - **/logout** (if login is enabled)
 - **/purge** (if login is enabled)  
 Purge all expired token, if users did not logout themselves
+
+### Adding ACL for your roles
+
+Enabling ACL for your API requires you to add permissions for the respective roles into the ACL table  
+Type is fixed as 'API' for your API. You may add more types if you need more specific ACL such as database ACL or individual database column ACL
+```
+Insert role = '{role name}', type = 'API', key = '/{API path}'  
+e.g. INSERT Acl (`role`,`type`,`key`) VALUES ('admin', 'API', '')
+```
