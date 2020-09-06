@@ -36,7 +36,7 @@ XXXX or CURRENT_TIMESTAMP()
 
 - Setting your generated project credentials
 
-### Generating your Golang Project Coode
+### Generating your Golang Project Code
 
 > ![Database Config](https://github.com/Kurogami88/DeviserGo/blob/master/img/GeneratorConf.png?raw=true)
 
@@ -65,3 +65,25 @@ Run go test or go run {Project}
 5. Most files are completed for you except all the {version}{API Name} e.g. `v1AccessLog`  
 Modify the individual operation file with the proper logic.  
 Calling `result.DoResponse(w)` will end and return the response to the HTTP call.
+
+### Standard functions generated for you
+
+- **AuthEncryptPassword**  
+The password stored in the database must be encrypted, as you create your API to register an account, please use this function to encrypt the password before you store it into the database
+- **{var DeviserResponse}.DoResponse**  
+This function ends the API operation and returns the result of the API to the caller
+- **LogDebug / LogInfo / LogWarning / LogError**  
+Logging function that logs if your log level in your .env is lower or equal to the log function. E.g. LOG_LEVEL=INFO, will log only info/warning/error logs
+- **DB{Table}Create / DB{Table}RetrieveUnscopeCondition / DB{Table}RetrieveCondition / DB{Table}Retrieve / DB{Table}Update / DB{Table}UpdateCondition / DB{Table}Delete / DB{Table}DeleteUnscope / DB{Table}DeleteUnscopeCondition**  
+The framework uses [gorm.io](https://gorm.io/docs/index.html) for database operation. Generally, it will update and delete based on the primary key in the given struct
+
+### Standard API generated for you
+
+Apart from the API you specified, these API are also generated for you
+
+- **/alive**  
+Check if server is operational
+- **/login** (if login is enabled)
+- **/logout** (if login is enabled)
+- **/purge** (if login is enabled)  
+Purge all expired token, if users did not logout themselves
