@@ -92,7 +92,10 @@ Purge all expired token, if users did not logout themselves
 
 Enabling ACL for your API requires you to add permissions for the respective roles into the ACL table  
 Type is fixed as 'API' for your API. You may add more types if you need more specific ACL such as database ACL or individual database column ACL
+
+Currently, ACL does not work well with routes with params in their URL, e.g. **/account/1**  
+Please use **/account?id=1** if you wish to enable ACL
 ```
 Insert role = '{role name}', type = 'API', key = '/{API path}'  
-e.g. INSERT Acl (`role`,`type`,`key`) VALUES ('admin', 'API', '')
+e.g. INSERT Acl (`role`,`type`,`key`) VALUES ('admin', 'API', '/v1/accessLog')
 ```
