@@ -76,6 +76,8 @@ This function ends the API operation and returns the result of the API to the ca
 Logging function that logs if your log level in your .env is lower or equal to the log function. E.g. LOG_LEVEL=INFO, will log only info/warning/error logs
 - **DB{Table}Create / DB{Table}RetrieveUnscopeCondition / DB{Table}RetrieveCondition / DB{Table}Retrieve / DB{Table}Update / DB{Table}UpdateCondition / DB{Table}Delete / DB{Table}DeleteUnscope / DB{Table}DeleteUnscopeCondition**  
 The framework uses [gorm.io](https://gorm.io/docs/index.html) for database operation. Generally, it will update and delete based on the primary key in the given struct
+- **SendSMTPMail** (if smtp is enabled)  
+Send an email via the SMTP server and email set in your .env file
 
 ### Standard API generated for you
 
